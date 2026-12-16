@@ -47,12 +47,14 @@ export default function SwipenScreen() {
       <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
       <Text style={styles.subtext}>{assets.length} Medien geladen</Text>
       {imageUri && (
-        <Image
-          source={{ uri: imageUri }}
-          style={styles.image}
-          resizeMode="contain"
-          onError={(e) => console.warn('[Swipen] Bild konnte nicht geladen werden:', imageUri, e.nativeEvent.error)}
-        />
+        <Swipeable renderLeftActions={this.renderLeftActions}>
+          <Image
+            source={{ uri: imageUri }}
+            style={styles.image}
+            resizeMode="contain"
+            onError={(e) => console.warn('[Swipen] Bild konnte nicht geladen werden:', imageUri, e.nativeEvent.error)}
+          />
+        </Swipeable>
       )}
     </SafeAreaView>
   );
