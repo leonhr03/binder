@@ -1,20 +1,61 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ProgressBar from '../components/progressBar';
 import DirectoryCard from '../components/directoryCard';
+import { requestMediaPermission, type MediaPermission } from '../helpers/mediaLibrary';
+import { bytesToGB, getDiskSpace, getMediaSize, type DiskSpace } from '../helpers/storage';
 
-const usedGB = 43;
-const totalGB = 128;
+type Category = { title: string; color: string; mediaType: 'photo' | 'video' };
 
-const directories = [
-  { title: 'Bilder', color: '#4F7DF3', volume: '12' },
-  { title: 'Videos', color: '#E5484D', volume: '18' },
-  { title: 'Dokumente', color: '#30A46C', volume: '4' },
-  { title: 'Downloads', color: '#F5A524', volume: '9' },
-  { title: 'Sonstiges', color: '#520038', volume: '9' },
+const categories: Category[] = [
+  { title: 'Bilder', color: '#4F7DF3', mediaType: 'photo' },
+  { title: 'Videos', color: '#E5484D', mediaType: 'video' },
 ];
 
+const formatGB = (gb: number) => gb.toFixed(1).replace('.', ',');
+
 export default function StartScreen() {
+  const [disk, setDisk] = useState<DiskSpace | null>(null);
+  const [sizes, setSizes] = useState<Record<string, number | null>>({});
+  const [permission, setPermission] = useState<MediaPermission | null>(null);
+
+  const loadMedia = useCallback(async () => {
+    const result = await requestMediaPermission();
+    setPermission(result);
+    if (!result.granted) return;
+
+    try {
+      for (const cat of categories) {
+        await getMediaSize(cat.mediaType, (bytes) => setSizes((prev) => ({ ...prev, [cat.title]: bytes })));
+      }
+    } catch (error) {
+      console.warn('[Start] Mediengröße konnte nicht geladen werden:', error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      setDisk(getDiskSpace());
+    } catch (error) {
+      console.warn('[Start] Speicher konnte nicht gelesen werden:', error);
+    }
+    loadMedia();
+  }, [loadMedia]);
+
+  // Wenn der Nutzer aus den Einstellungen zurückkommt, erneut prüfen
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active' && permission && !permission.granted && !permission.canAskAgain) loadMedia();
+    });
+    return () => sub.remove();
+  }, [permission, loadMedia]);
+
+  const handlePermissionPress = () => {
+    if (permission?.canAskAgain) loadMedia();
+    else Linking.openSettings();
+  };
+
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
       <Text style={styles.heading}>Ausmisten</Text>
@@ -23,18 +64,38 @@ export default function StartScreen() {
         <Text style={styles.volumeHeading}>Speicher belegt</Text>
 
         <Text style={styles.volumeText}>
-          {usedGB} GB von {totalGB} GB
+          {disk ? `${formatGB(disk.usedGB)} GB von ${formatGB(disk.totalGB)} GB` : '…'}
         </Text>
 
-        <ProgressBar progress={usedGB / totalGB} color={"#fff"} />
+        <ProgressBar progress={disk ? disk.usedGB / disk.totalGB : 0} color={"#fff"} />
       </View>
 
       <Text style={styles.subHeading}>Deine Dateien</Text>
 
+      {permission && !permission.granted && (
+        <View style={styles.permissionCard}>
+          <Text style={styles.hint}>Ausmisten braucht Zugriff auf deine Fotos und Videos.</Text>
+          <Pressable style={styles.permissionButton} onPress={handlePermissionPress}>
+            <Text style={styles.permissionButtonText}>
+              {permission.canAskAgain ? 'Zugriff erlauben' : 'Einstellungen öffnen'}
+            </Text>
+          </Pressable>
+        </View>
+      )}
+
       <View style={styles.grid}>
-        {directories.map((dir) => (
-          <DirectoryCard key={dir.title} title={dir.title} volume={dir.volume} short={dir.title.slice(0, 3)} color={dir.color} />
-        ))}
+        {categories.map((cat) => {
+          const bytes = sizes[cat.title];
+          return (
+            <DirectoryCard
+              key={cat.title}
+              title={cat.title}
+              volume={bytes == null ? '…' : formatGB(bytesToGB(bytes))}
+              short={cat.title.slice(0, 3)}
+              color={cat.color}
+            />
+          );
+        })}
       </View>
     </SafeAreaView>
   );
@@ -43,6 +104,10 @@ export default function StartScreen() {
 const styles = StyleSheet.create({
   heading: { color: '#fff', fontSize: 24, fontWeight: 'bold' },
   subHeading: { color: '#fff', fontSize: 20, fontWeight: 'bold' },
+  hint: { color: 'rgba(255,255,255,0.6)', fontSize: 14 },
+  permissionCard: { padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
+  permissionButton: { paddingVertical: 12, borderRadius: 12, alignItems: 'center', backgroundColor: '#4F7DF3' },
+  permissionButtonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
   volumeCard: { padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
   volumeText: { color: '#fff', fontSize: 16, fontWeight: '600' },
   volumeHeading: { color: '#fff', fontSize: 16, fontWeight: '600' },
