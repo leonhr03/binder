@@ -50,6 +50,11 @@ export default function StartScreen() {
     return () => sub.remove();
   }, [permission, loadMedia]);
 
+  const volumeText = (title: string) => {
+    const bytes = sizes[title];
+    return bytes == null ? '…' : formatGB(bytesToGB(bytes));
+  };
+
   const handlePermissionPress = () => {
     if (permission?.canAskAgain) loadMedia();
     else Linking.openSettings();
@@ -83,18 +88,8 @@ export default function StartScreen() {
       )}
 
       <View style={styles.grid}>
-        {categories.map((cat) => {
-          const bytes = sizes[cat.title];
-          return (
-            <DirectoryCard
-              key={cat.title}
-              title={cat.title}
-              volume={bytes == null ? '…' : formatGB(bytesToGB(bytes))}
-              short={cat.title.slice(0, 3)}
-              color={cat.color}
-            />
-          );
-        })}
+        <DirectoryCard title="Bilder" short="Bil" color="#4F7DF3" volume={volumeText('Bilder')} />
+        <DirectoryCard title="Videos" short="Vid" color="#E5484D" volume={volumeText('Videos')} />
       </View>
     </SafeAreaView>
   );

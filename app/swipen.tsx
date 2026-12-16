@@ -9,6 +9,6 @@ export default function SwipenScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0D0E11' },
+  container: { flex: 1, backgroundColor: '#0D0E11' },
   text: { color: '#fff', fontSize: 24 },
 });
