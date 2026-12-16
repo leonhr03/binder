@@ -1,4 +1,5 @@
-import {View} from "react-native"
+import {StyleSheet, View} from "react-native"
+
 
 export default function directoryCard() {
   return (
@@ -11,5 +12,6 @@ export default function directoryCard() {
 }
 
 const styles = StyleSheet.create({
-  card: {}
+  card: {padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
+  
 })
