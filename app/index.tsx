@@ -43,7 +43,6 @@ export default function StartScreen() {
     loadMedia();
   }, [loadMedia]);
 
-  // Wenn der Nutzer aus den Einstellungen zurückkommt, erneut prüfen
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active' && permission && !permission.granted && !permission.canAskAgain) loadMedia();
