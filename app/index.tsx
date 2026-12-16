@@ -5,7 +5,10 @@ export default function StartScreen() {
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16 }}>
       <Text style={styles.heading}>Ausmisten</Text>
-      
+
+      <View style={}>
+
+      </View>
     </SafeAreaView>
   );
 }
