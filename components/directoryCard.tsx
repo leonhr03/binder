@@ -1,10 +1,14 @@
-import {StyleSheet, View} from "react-native"
+import {StyleSheet, View, Text} from "react-native"
 
+type Props = {
+  title: string,
+  volume: string
+};
 
-export default function directoryCard() {
+export default function DirectoryCard({ title, volume }: Props) {
   return (
     <View style={styles.card}>
-      <Text style={styles.heading}
+      <Text style={styles.heading}>{title}</Text>
     </View>
   )
   
@@ -13,5 +17,5 @@ export default function directoryCard() {
 
 const styles = StyleSheet.create({
   card: {padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
-  heading: {}
+  heading: {color: '#fff', fontSize: 16, fontWeight: '600'}
 })

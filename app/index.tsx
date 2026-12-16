@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ProgressBar from '../components/progressBar';
+import DirectoryCard from '../components/directoryCard';
 
 const usedGB = 43;
 const totalGB = 128;
@@ -23,7 +24,7 @@ export default function StartScreen() {
       <Text style={styles.subHeading}>Deine Dateien</Text>
 
       <View style={styles.row}>
-        
+        <DirectoryCard title={"Bilder"} volume={"12"}/>
       </View>
     </SafeAreaView>
   );
