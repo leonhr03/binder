@@ -3,6 +3,7 @@ import { StyleSheet, Text, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
+import Swipeable from 'react-native-gesture-handler/Swipeable';
 
 export default function SwipenScreen() {
   const { type } = useLocalSearchParams<{ type?: 'photo' | 'video' }>();
