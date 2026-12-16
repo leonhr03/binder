@@ -7,7 +7,7 @@ const totalGB = 128;
 
 export default function StartScreen() {
   return (
-    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16 }}>
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
       <Text style={styles.heading}>Ausmisten</Text>
 
       <View style={styles.volumeCard}>
@@ -20,6 +20,8 @@ export default function StartScreen() {
         <ProgressBar progress={usedGB / totalGB} color={"#fff"} />
       </View>
 
+      <Text style={styles.subHeading}>Deine Dateien</Text>
+
       <View style={styles.row}></View>
     </SafeAreaView>
   );
@@ -27,7 +29,8 @@ export default function StartScreen() {
 
 const styles = StyleSheet.create({
   heading: { color: '#fff', fontSize: 24, fontWeight: 'bold' },
-  volumeCard: { marginTop: 16, padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
+  subHeading: { color: '#fff', fontSize: 20, fontWeight: 'bold' },
+  volumeCard: { padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
   volumeText: { color: '#fff', fontSize: 16, fontWeight: '600' },
   volumeHeading: { color: '#fff', fontSize: 16, fontWeight: '600' },
   row: { flexDirection: 'row', gap: 12, marginTop: 16 },
