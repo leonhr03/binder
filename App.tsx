@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: 32, fontWeight: '700' },
   subtitle: { marginTop: 8, color: '#666', textAlign: 'center' },
-  button: { marginTop: 24, backgroundColor: '#3574f0', paddingVertical: 12, paddingHorizontal: 24, borderRadius: 10 },
+  button: { marginTop: 24, backgroundColor: '#17191E', paddingVertical: 12, paddingHorizontal: 24, borderRadius: 10 },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
 });
