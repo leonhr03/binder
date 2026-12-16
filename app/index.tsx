@@ -1,14 +1,15 @@
-import { StyleSheet, Text, View, SafeAreaView } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function StartScreen() {
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.heading}>Start</Text>
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16 }}>
+      <Text style={styles.heading}>Ausmisten</Text>
+      
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0D0E11' },
-  heading: { color: '#fff', fontSize: 24 },
+  heading: { color: '#fff', fontSize: 24, fontWeight: 'bold' },
 });
