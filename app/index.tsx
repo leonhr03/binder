@@ -32,7 +32,7 @@ export default function StartScreen() {
 
       <View style={styles.grid}>
         {directories.map((dir) => (
-          <DirectoryCard key={dir.title} title={dir.title} volume={dir.volume} />
+          <DirectoryCard key={dir.title} title={dir.title} volume={dir.volume} short={} />
         ))}
       </View>
     </SafeAreaView>

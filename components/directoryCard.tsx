@@ -1,6 +1,7 @@
 import {StyleSheet, View, Text} from "react-native"
 
 type Props = {
+  short: string,
   title: string,
   volume: string
 };
