@@ -11,6 +11,12 @@
     },
     "android": {
       "edgeToEdgeEnabled": true
-    }
+    },
+    "plugins": [
+      ["expo-media-library", {
+        "photosPermission": "Ausmisten braucht Zugriff auf deine Dateien.",
+        "savePhotosPermission": "Ausmisten möchte Dateien speichern."
+      }]
+    ]
   }
 }
