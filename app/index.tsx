@@ -6,6 +6,13 @@ import DirectoryCard from '../components/directoryCard';
 const usedGB = 43;
 const totalGB = 128;
 
+const directories = [
+  { title: 'Bilder', volume: '12' },
+  { title: 'Videos', volume: '18' },
+  { title: 'Dokumente', volume: '4' },
+  { title: 'Downloads', volume: '9' },
+];
+
 export default function StartScreen() {
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
@@ -23,13 +30,10 @@ export default function StartScreen() {
 
       <Text style={styles.subHeading}>Deine Dateien</Text>
 
-      <View style={styles.row}>
-        <DirectoryCard title={"Bilder"} volume={"12"}/>
-        <DirectoryCard title={"Bilder"} volume={"12"}/>
-      </View>
-      <View style={styles.row}>
-        <DirectoryCard title={"Bilder"} volume={"12"}/>
-        <DirectoryCard title={"Bilder"} volume={"12"}/>
+      <View style={styles.grid}>
+        {directories.map((dir) => (
+          <DirectoryCard key={dir.title} title={dir.title} volume={dir.volume} />
+        ))}
       </View>
     </SafeAreaView>
   );
@@ -41,5 +45,5 @@ const styles = StyleSheet.create({
   volumeCard: { padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
   volumeText: { color: '#fff', fontSize: 16, fontWeight: '600' },
   volumeHeading: { color: '#fff', fontSize: 16, fontWeight: '600' },
-  row: { flexDirection: 'row', gap: 12, marginTop: 16 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12, marginTop: 6 },
 });

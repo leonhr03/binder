@@ -8,8 +8,15 @@ type Props = {
 export default function DirectoryCard({ title, volume }: Props) {
   return (
     <View style={styles.card}>
-      <Text style={styles.heading}>{title}</Text>
-      <Text style={styles.volumeText}>{volume}GB</Text>
+      <View>
+
+      </View>
+
+      <View style={{flexDirection: "collumn"}}>
+        <Text style={styles.heading}>{title}</Text>
+        <Text style={styles.volumeText}>{volume}GB</Text>
+      </View>
+     
     </View>
   )
   
@@ -17,7 +24,7 @@ export default function DirectoryCard({ title, volume }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: {padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)', width: "50%" },
+  card: {flexDirection: "row", padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)', width: "48%" },
   heading: {color: '#fff', fontSize: 16, fontWeight: '600'},
   volumeText: {color: '#fff', fontSize: 10},
 })
