@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function SwipenScreen() {
   return (
-    <View style={styles.container}>
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
       <Text style={styles.text}>Swipen</Text>
-    </View>
+    </SafeAreaView>
   );
 }
 
