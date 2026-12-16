@@ -18,6 +18,9 @@
         }
       ],
       "expo-router"
-    ]
+    ],
+    "android": {
+      "package": "com.leonhr03.binder"
+    }
   }
 }

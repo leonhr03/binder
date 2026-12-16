@@ -5,7 +5,7 @@ import ProgressBar from '../components/progressBar';
 import DirectoryCard from '../components/directoryCard';
 import { requestMediaPermission, type MediaPermission } from '../helpers/mediaLibrary';
 import { bytesToGB, getDiskSpace, getMediaSize, type DiskSpace } from '../helpers/storage';
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 
 type Category = { title: string; color: string; mediaType: 'photo' | 'video' };
 

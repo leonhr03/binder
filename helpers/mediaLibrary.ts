@@ -61,3 +61,17 @@ export async function deleteMediaAssets(assets: MediaAsset[]): Promise<boolean> 
   if (assets.length === 0) return true;
   return MediaLibrary.deleteAssetsAsync(assets);
 }
+
+/**
+ * Liefert eine URI, die <Image> sicher anzeigen kann.
+ * iOS gibt in `asset.uri` ein `ph://…` zurück – `localUri` ist dagegen ein normaler `file://`-Pfad.
+ */
+export async function getDisplayUri(asset: MediaAsset): Promise<string> {
+  try {
+    const info = await MediaLibrary.getAssetInfoAsync(asset);
+    return info.localUri ?? asset.uri;
+  } catch (error) {
+    console.warn('[MediaLibrary] Asset-Info konnte nicht geladen werden:', error);
+    return asset.uri;
+  }
+}

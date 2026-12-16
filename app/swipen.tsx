@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
-import { loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
+import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
 
 export default function SwipenScreen() {
   const { type } = useLocalSearchParams<{ type?: 'photo' | 'video' }>();
   const [assets, setAssets] = useState<MediaAsset[]>([]);
+  const [imageUri, setImageUri] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -28,11 +29,30 @@ export default function SwipenScreen() {
     };
   }, [type]);
 
+  useEffect(() => {
+    const asset = assets[0];
+    if (!asset) return;
+    let cancelled = false;
+    getDisplayUri(asset).then((uri) => {
+      if (!cancelled) setImageUri(uri);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [assets]);
+
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
       <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
       <Text style={styles.subtext}>{assets.length} Medien geladen</Text>
-      <Image src={assets[0]}/>
+      {imageUri && (
+        <Image
+          source={{ uri: imageUri }}
+          style={styles.image}
+          resizeMode="contain"
+          onError={(e) => console.warn('[Swipen] Bild konnte nicht geladen werden:', imageUri, e.nativeEvent.error)}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -41,4 +61,5 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0D0E11' },
   text: { color: '#fff', fontSize: 24 },
   subtext: { color: '#9BA1A6', fontSize: 14 },
+  image: { flex: 1, width: '100%', borderRadius: 16 },
 });
