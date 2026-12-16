@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, Image } from 'react-native';
+import { StyleSheet, Text, Image, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
-import Swipeable from 'react-native-gesture-handler/Swipeable';
+import Swipeable, { SwipeDirection } from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 export default function SwipenScreen() {
   const { type } = useLocalSearchParams<{ type?: 'photo' | 'video' }>();
   const [assets, setAssets] = useState<MediaAsset[]>([]);
+  const [index, setIndex] = useState(0);
   const [imageUri, setImageUri] = useState<string | null>(null);
+
+  const current = assets[index];
 
   useEffect(() => {
     let cancelled = false;
@@ -19,7 +22,10 @@ export default function SwipenScreen() {
 
       try {
         const page = await loadMediaPage(undefined, undefined, type ? [type] : undefined);
-        if (!cancelled) setAssets(page.assets);
+        if (!cancelled) {
+          setAssets(page.assets);
+          setIndex(0);
+        }
       } catch (error) {
         console.warn('[Swipen] Medien konnten nicht geladen werden:', error);
       }
@@ -30,24 +36,48 @@ export default function SwipenScreen() {
     };
   }, [type]);
 
+  // Bild-URI für das aktuelle Asset laden
   useEffect(() => {
-    const asset = assets[0];
-    if (!asset) return;
+    setImageUri(null);
+    if (!current) return;
     let cancelled = false;
-    getDisplayUri(asset).then((uri) => {
+    getDisplayUri(current).then((uri) => {
       if (!cancelled) setImageUri(uri);
     });
     return () => {
       cancelled = true;
     };
-  }, [assets]);
+  }, [current]);
+
+  // Nach rechts gewischt (linke Aktion geöffnet) → behalten, nächstes Bild
+  const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
+    if (direction === SwipeDirection.RIGHT) setIndex((i) => i + 1);
+  };
+
+  const renderLeftActions = () => (
+    <View style={styles.leftAction}>
+      <Text style={styles.actionText}>Behalten</Text>
+    </View>
+  );
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
       <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
-      <Text style={styles.subtext}>{assets.length} Medien geladen</Text>
-      {imageUri && (
-        <Swipeable renderLeftActions={this.renderLeftActions}>
+      <Text style={styles.subtext}>
+        {assets.length > 0 ? `${Math.min(index + 1, assets.length)} von ${assets.length}` : 'Lädt …'}
+      </Text>
+
+      {assets.length > 0 && !current && <Text style={styles.subtext}>Fertig – keine weiteren Medien.</Text>}
+
+      {current && imageUri && (
+        <Swipeable
+          key={current.id}
+          renderLeftActions={renderLeftActions}
+          onSwipeableOpen={handleSwipeOpen}
+          leftThreshold={80}
+          containerStyle={styles.swipeable}
+          childrenContainerStyle={styles.swipeable}
+        >
           <Image
             source={{ uri: imageUri }}
             style={styles.image}
@@ -65,4 +95,7 @@ const styles = StyleSheet.create({
   text: { color: '#fff', fontSize: 24 },
   subtext: { color: '#9BA1A6', fontSize: 14 },
   image: { flex: 1, width: '100%', borderRadius: 16 },
+  swipeable: { flex: 1 },
+  leftAction: { width: 120, justifyContent: 'center', alignItems: 'center' },
+  actionText: { color: '#30A46C', fontSize: 18, fontWeight: '700' },
 });
