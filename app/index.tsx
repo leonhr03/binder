@@ -1,6 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {ProgressBar} from 'components/progressBar.tsx';
+import ProgressBar from '../components/progressBar';
+
+const usedGB = 43;
+const totalGB = 128;
 
 export default function StartScreen() {
   return (
@@ -8,18 +11,27 @@ export default function StartScreen() {
       <Text style={styles.heading}>Ausmisten</Text>
 
       <View style={styles.volumeCard}>
-          <Text>43 GB</Text>
+        <Text style={styles.volumeText}>
+          {usedGB} GB von {totalGB} GB
+        </Text>
 
-          <ProgressBar  />
+        <ProgressBar progress={usedGB / totalGB} color={"#fff"} />
       </View>
 
-      <View style={styles.row}>
-
-      </View>
+      <View style={styles.row}></View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   heading: { color: '#fff', fontSize: 24, fontWeight: 'bold' },
+  volumeCard: {
+    marginTop: 16,
+    padding: 16,
+    gap: 12,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.05)',
+  },
+  volumeText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  row: { flexDirection: 'row', gap: 12, marginTop: 16 },
 });

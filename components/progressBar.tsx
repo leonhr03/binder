@@ -1,8 +1,16 @@
-import { StyleSheet, View } from 'react-native';
+import { DimensionValue, StyleSheet, View } from 'react-native';
 
-export default function ProgressBar({ progress, height = 8, color = '#fb923c' }) {
+type Props = {
+  /** Wert zwischen 0 und 1 */
+  progress: number;
+  height?: number;
+  color?: string;
+};
+
+export default function ProgressBar({ progress, height = 8, color = '#fb923c' }: Props) {
   // clamp, a bad API response should not render a fill wider than its track
   const pct = Math.max(0, Math.min(1, progress)) * 100;
+  const width = `${pct}%` as DimensionValue;
 
   return (
     <View
@@ -10,9 +18,7 @@ export default function ProgressBar({ progress, height = 8, color = '#fb923c' })
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}
     >
-      <View
-        style={[styles.fill, { width: `${pct}%`, backgroundColor: color, borderRadius: height / 2 }]}
-      />
+      <View style={[styles.fill, { width, backgroundColor: color, borderRadius: height / 2 }]} />
     </View>
   );
 }
