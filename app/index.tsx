@@ -7,10 +7,11 @@ const usedGB = 43;
 const totalGB = 128;
 
 const directories = [
-  { title: 'Bilder', volume: '12' },
-  { title: 'Videos', volume: '18' },
-  { title: 'Dokumente', volume: '4' },
-  { title: 'Downloads', volume: '9' },
+  { title: 'Bilder', color: '#4F7DF3', volume: '12' },
+  { title: 'Videos', color: '#E5484D', volume: '18' },
+  { title: 'Dokumente', color: '#30A46C', volume: '4' },
+  { title: 'Downloads', color: '#F5A524', volume: '9' },
+  { title: 'Sonstiges', color: '#520038', volume: '9' },
 ];
 
 export default function StartScreen() {
@@ -32,7 +33,7 @@ export default function StartScreen() {
 
       <View style={styles.grid}>
         {directories.map((dir) => (
-          <DirectoryCard key={dir.title} title={dir.title} volume={dir.volume} short={} />
+          <DirectoryCard key={dir.title} title={dir.title} volume={dir.volume} short={dir.title.slice(0, 3)} color={dir.color} />
         ))}
       </View>
     </SafeAreaView>
