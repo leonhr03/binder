@@ -2,21 +2,22 @@
   "expo": {
     "name": "binder",
     "slug": "binder",
+    "scheme": "binder",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
     },
-    "android": {
-      "edgeToEdgeEnabled": true
-    },
     "plugins": [
-      ["expo-media-library", {
-        "photosPermission": "Ausmisten braucht Zugriff auf deine Dateien.",
-        "savePhotosPermission": "Ausmisten möchte Dateien speichern."
-      }]
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Ausmisten braucht Zugriff auf deine Dateien.",
+          "savePhotosPermission": "Ausmisten möchte Dateien speichern."
+        }
+      ],
+      "expo-router"
     ]
   }
 }
