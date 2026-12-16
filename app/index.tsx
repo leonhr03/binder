@@ -25,6 +25,11 @@ export default function StartScreen() {
 
       <View style={styles.row}>
         <DirectoryCard title={"Bilder"} volume={"12"}/>
+        <DirectoryCard title={"Bilder"} volume={"12"}/>
+      </View>
+      <View style={styles.row}>
+        <DirectoryCard title={"Bilder"} volume={"12"}/>
+        <DirectoryCard title={"Bilder"} volume={"12"}/>
       </View>
     </SafeAreaView>
   );
