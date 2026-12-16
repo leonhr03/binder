@@ -1,16 +1,21 @@
-import {StyleSheet, View, Text} from "react-native"
+import {StyleSheet, View, Text, Pressable} from "react-native"
 
 type Props = {
   short: string,
   title: string,
   volume: string,
   color?: string,
-  width?: "full" | "half"
+  width?: "full" | "half",
+  onPress?: () => void
 };
 
-export default function DirectoryCard({ short, title, volume, color = "#4F7DF3", width = "half" }: Props) {
+export default function DirectoryCard({ short, title, volume, color = "#4F7DF3", width = "half", onPress }: Props) {
   return (
-    <View style={[styles.card, width === "full" ? styles.full : styles.half]}>
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      style={({ pressed }) => [styles.card, width === "full" ? styles.full : styles.half, pressed && styles.pressed]}
+    >
       <View style={[styles.shortBox, { backgroundColor: color }]}>
         <Text style={styles.shortText}>{short.slice(0, 3)}</Text>
       </View>
@@ -19,7 +24,7 @@ export default function DirectoryCard({ short, title, volume, color = "#4F7DF3",
         <Text style={styles.heading} numberOfLines={1}>{title}</Text>
         <Text style={styles.volumeText}>{volume}GB</Text>
       </View>
-    </View>
+    </Pressable>
   )
 }
 
@@ -31,4 +36,5 @@ const styles = StyleSheet.create({
   shortText: {color: '#fff', fontSize: 13, fontWeight: '700', textTransform: "uppercase"},
   heading: {color: '#fff', fontSize: 16, fontWeight: '600'},
   volumeText: {color: '#fff', fontSize: 10},
+  pressed: {opacity: 0.6},
 })

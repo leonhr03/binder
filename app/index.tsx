@@ -89,8 +89,8 @@ export default function StartScreen() {
       )}
 
       <View style={styles.grid}>
-        <DirectoryCard title="Bilder" short="Bil" color="#4F7DF3" volume={volumeText('Bilder')} onClick={() => { router.push('/swipen');}} />
-        <DirectoryCard title="Videos" short="Vid" color="#E5484D" volume={volumeText('Videos')} />
+        <DirectoryCard title="Bilder" short="Bil" color="#4F7DF3" volume={volumeText('Bilder')} onPress={() => router.push({ pathname: '/swipen', params: { type: 'photo' } })} />
+        <DirectoryCard title="Videos" short="Vid" color="#E5484D" volume={volumeText('Videos')} onPress={() => router.push({ pathname: '/swipen', params: { type: 'video' } })} />
       </View>
     </SafeAreaView>
   );

@@ -37,9 +37,13 @@ export async function requestMediaPermission(): Promise<MediaPermission> {
  * Lädt eine Seite Fotos/Videos (neueste zuerst).
  * Für die nächste Seite den `endCursor` der vorherigen Seite als `after` übergeben.
  */
-export async function loadMediaPage(after?: string, pageSize: number = PAGE_SIZE): Promise<MediaPage> {
+export async function loadMediaPage(
+  after?: string,
+  pageSize: number = PAGE_SIZE,
+  mediaType: MediaLibrary.MediaTypeValue[] = [MediaLibrary.MediaType.photo, MediaLibrary.MediaType.video],
+): Promise<MediaPage> {
   const page = await MediaLibrary.getAssetsAsync({
-    mediaType: [MediaLibrary.MediaType.photo, MediaLibrary.MediaType.video],
+    mediaType,
     sortBy: [MediaLibrary.SortBy.creationTime],
     first: pageSize,
     after,
