@@ -22,7 +22,9 @@ export default function StartScreen() {
 
       <Text style={styles.subHeading}>Deine Dateien</Text>
 
-      <View style={styles.row}></View>
+      <View style={styles.row}>
+        
+      </View>
     </SafeAreaView>
   );
 }
