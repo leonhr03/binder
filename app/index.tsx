@@ -5,6 +5,7 @@ import ProgressBar from '../components/progressBar';
 import DirectoryCard from '../components/directoryCard';
 import { requestMediaPermission, type MediaPermission } from '../helpers/mediaLibrary';
 import { bytesToGB, getDiskSpace, getMediaSize, type DiskSpace } from '../helpers/storage';
+import { Link, router } from 'expo-router';
 
 type Category = { title: string; color: string; mediaType: 'photo' | 'video' };
 
@@ -88,7 +89,7 @@ export default function StartScreen() {
       )}
 
       <View style={styles.grid}>
-        <DirectoryCard title="Bilder" short="Bil" color="#4F7DF3" volume={volumeText('Bilder')} />
+        <DirectoryCard title="Bilder" short="Bil" color="#4F7DF3" volume={volumeText('Bilder')} onClick={() => { router.push('/swipen');}} />
         <DirectoryCard title="Videos" short="Vid" color="#E5484D" volume={volumeText('Videos')} />
       </View>
     </SafeAreaView>
