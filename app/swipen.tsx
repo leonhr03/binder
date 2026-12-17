@@ -100,7 +100,7 @@ export default function SwipenScreen() {
         </Swipeable>
       )}
 
-      <Text>{trashCan}</Text>
+      <Text style={{color: "white"}}>{trashCan}</Text>
     </SafeAreaView>
   );
 }
