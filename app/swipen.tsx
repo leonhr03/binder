@@ -10,6 +10,7 @@ export default function SwipenScreen() {
   const [assets, setAssets] = useState<MediaAsset[]>([]);
   const [index, setIndex] = useState(0);
   const [imageUri, setImageUri] = useState<string | null>(null);
+  const [trashCan, setTrashCan] = useState([])
 
   const current = assets[index];
 
@@ -53,6 +54,7 @@ export default function SwipenScreen() {
   const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
     if (direction === SwipeDirection.LEFT) {
       // TODO: Asset zum Löschen vormerken
+      setTrashCan(prev => [prev, index])
     }
     setIndex((i) => i + 1);
   };
@@ -97,6 +99,8 @@ export default function SwipenScreen() {
           />
         </Swipeable>
       )}
+
+      <Text>{trashCan}</Text>
     </SafeAreaView>
   );
 }
