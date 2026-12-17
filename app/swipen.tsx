@@ -49,9 +49,12 @@ export default function SwipenScreen() {
     };
   }, [current]);
 
-  // Nach rechts gewischt (linke Aktion geöffnet) → behalten, nächstes Bild
+  // RIGHT = nach rechts gewischt (Behalten), LEFT = nach links gewischt (Löschen).
   const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
-    if (direction === SwipeDirection.RIGHT) setIndex((i) => i + 1);
+    if (direction === SwipeDirection.LEFT) {
+      // TODO: Asset zum Löschen vormerken
+    }
+    setIndex((i) => i + 1);
   };
 
   const renderLeftActions = () => (
@@ -60,9 +63,9 @@ export default function SwipenScreen() {
     </View>
   );
 
-    const renderRightActions = () => (
+  const renderRightActions = () => (
     <View style={styles.leftAction}>
-      <Text style={styles.actionText}>Löschen</Text>
+      <Text style={[styles.actionText, styles.deleteText]}>Löschen</Text>
     </View>
   );
 
@@ -82,6 +85,7 @@ export default function SwipenScreen() {
           renderRightActions={renderRightActions}
           onSwipeableOpen={handleSwipeOpen}
           leftThreshold={80}
+          rightThreshold={80}
           containerStyle={styles.swipeable}
           childrenContainerStyle={styles.swipeable}
         >
@@ -105,4 +109,5 @@ const styles = StyleSheet.create({
   swipeable: { flex: 1 },
   leftAction: { width: 120, justifyContent: 'center', alignItems: 'center' },
   actionText: { color: '#30A46C', fontSize: 18, fontWeight: '700' },
+  deleteText: { color: '#E5484D' },
 });
