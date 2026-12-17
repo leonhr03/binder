@@ -60,6 +60,12 @@ export default function SwipenScreen() {
     </View>
   );
 
+    const renderRightActions = () => (
+    <View style={styles.leftAction}>
+      <Text style={styles.actionText}>Löschen</Text>
+    </View>
+  );
+
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
       <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
@@ -73,6 +79,7 @@ export default function SwipenScreen() {
         <Swipeable
           key={current.id}
           renderLeftActions={renderLeftActions}
+          renderRightActions={renderRightActions}
           onSwipeableOpen={handleSwipeOpen}
           leftThreshold={80}
           containerStyle={styles.swipeable}
