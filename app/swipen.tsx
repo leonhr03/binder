@@ -102,7 +102,7 @@ export default function SwipenScreen() {
         </Swipeable>
       )}
 
-      <Button onClick={() => {setOpenTrashCanAlert(true)}}>Papierkorb</Button>
+      <Button onClick={() => {setOpenTrashCanAlert(true)}} title="Papierkorb">Papierkorb</Button>
 
       <Text style={{color: "white"}}>{trashCan}</Text>
 
