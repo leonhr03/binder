@@ -105,7 +105,14 @@ export default function SwipenScreen() {
       <Text style={{color: "white"}}>{trashCan}</Text>
 
       <Modal visible={openTrashCanAlert} transparent> 
-        
+        {trashCan.forEach(() => {
+          <Image
+            source={{ uri: imageUri }}
+            style={styles.image}
+            resizeMode="contain"
+            onError={(e) => console.warn('[Swipen] Bild konnte nicht geladen werden:', imageUri, e.nativeEvent.error)}
+          />
+        })}
       </Modal>
     </SafeAreaView>
   );
