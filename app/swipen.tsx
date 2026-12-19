@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, Image, View, Modal } from 'react-native';
+import { StyleSheet, Text, Image, View, Modal, Button } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
@@ -11,7 +11,7 @@ export default function SwipenScreen() {
   const [index, setIndex] = useState(0);
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [trashCan, setTrashCan] = useState([])
-  const [openTrashCanAlert, setOpenTrashCanAlert] = useState(true)
+  const [openTrashCanAlert, setOpenTrashCanAlert] = useState(false)
 
   const current = assets[index];
 
@@ -101,6 +101,8 @@ export default function SwipenScreen() {
           />
         </Swipeable>
       )}
+
+      <Button onClick={() => {setOpenTrashCanAlert(true)}}>Papierkorb</Button>
 
       <Text style={{color: "white"}}>{trashCan}</Text>
 
