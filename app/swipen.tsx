@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, Image, View } from 'react-native';
+import { StyleSheet, Text, Image, View, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
@@ -104,7 +104,8 @@ export default function SwipenScreen() {
 
       <Text style={{color: "white"}}>{trashCan}</Text>
 
-      
+      <Modal visible>
+      </Modal>
     </SafeAreaView>
   );
 }
