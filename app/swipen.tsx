@@ -11,6 +11,7 @@ export default function SwipenScreen() {
   const [index, setIndex] = useState(0);
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [trashCan, setTrashCan] = useState([])
+  const [openTrashCanAlert, setOpenTrashCanAlert] = useState(true)
 
   const current = assets[index];
 
@@ -57,6 +58,7 @@ export default function SwipenScreen() {
       setTrashCan(prev => [prev, index])
     }
     setIndex((i) => i + 1);
+
   };
 
   const renderLeftActions = () => (
