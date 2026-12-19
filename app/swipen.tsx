@@ -104,7 +104,7 @@ export default function SwipenScreen() {
 
       <Text style={{color: "white"}}>{trashCan}</Text>
 
-      <Modal visible>
+      <Modal visible transparent>
       </Modal>
     </SafeAreaView>
   );
