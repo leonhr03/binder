@@ -51,6 +51,10 @@ export default function SwipenScreen() {
     };
   }, [current]);
 
+  const getAssetByIndex = () => {
+    
+  }
+
   const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
     if (direction === SwipeDirection.LEFT) {
       setTrashCan(prev => [...prev, index])
