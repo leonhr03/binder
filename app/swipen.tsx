@@ -38,7 +38,7 @@ export default function SwipenScreen() {
     };
   }, [type]);
 
-  // Bild-URI für das aktuelle Asset laden
+
   useEffect(() => {
     setImageUri(null);
     if (!current) return;
@@ -51,14 +51,11 @@ export default function SwipenScreen() {
     };
   }, [current]);
 
-  // RIGHT = nach rechts gewischt (Behalten), LEFT = nach links gewischt (Löschen).
   const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
     if (direction === SwipeDirection.LEFT) {
-      // TODO: Asset zum Löschen vormerken
       setTrashCan(prev => [...prev, index])
     }
     setIndex((i) => i + 1);
-
   };
 
   const renderLeftActions = () => (
