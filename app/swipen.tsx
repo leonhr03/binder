@@ -170,6 +170,7 @@ function TrashThumbnail({ asset }: { asset: MediaAsset }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0D0E11' },
+  header: {flexDirection: "row", justifyContent: "between"},
   text: { color: '#fff', fontSize: 24 },
   subtext: { color: '#9BA1A6', fontSize: 14 },
   image: { flex: 1, width: '100%', borderRadius: 16 },
