@@ -84,11 +84,6 @@ export default function SwipenScreen() {
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
       <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
-      <Text style={styles.subtext}>
-        {assets.length > 0 ? `${Math.min(index + 1, assets.length)} von ${assets.length}` : 'Lädt …'}
-      </Text>
-
-      {assets.length > 0 && !current && <Text style={styles.subtext}>Fertig – keine weiteren Medien.</Text>}
 
       {current && imageUri && (
         <Swipeable
