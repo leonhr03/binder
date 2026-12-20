@@ -10,7 +10,7 @@ export default function SwipenScreen() {
   const [assets, setAssets] = useState<MediaAsset[]>([]);
   const [index, setIndex] = useState(0);
   const [imageUri, setImageUri] = useState<string | null>(null);
-  const [trashCan, setTrashCan] = useState([])
+  const [trashCan, setTrashCan] = useState<number[]>([])
   const [openTrashCanAlert, setOpenTrashCanAlert] = useState(false)
 
   const current = assets[index];
@@ -55,7 +55,7 @@ export default function SwipenScreen() {
   const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
     if (direction === SwipeDirection.LEFT) {
       // TODO: Asset zum Löschen vormerken
-      setTrashCan(prev => [prev, index])
+      setTrashCan(prev => [...prev, index])
     }
     setIndex((i) => i + 1);
 
@@ -102,14 +102,20 @@ export default function SwipenScreen() {
         </Swipeable>
       )}
 
-      <Button onClick={() => {setOpenTrashCanAlert(true)}} title="Papierkorb">Papierkorb</Button>
+      <Button onPress={() => setOpenTrashCanAlert(true)} title="Papierkorb" />
 
       <Text style={{color: "white"}}>{trashCan}</Text>
 
-      <Modal visible={openTrashCanAlert} transparent animationType={"slide"}> 
+      <Modal
+        visible={openTrashCanAlert}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setOpenTrashCanAlert(false)}
+      >
         <View style={styles.overlay}>
           <View style={styles.modalContainer}>
-            <Text>Hello</Text>
+            <Text style={{ color: 'white' }}>Hello</Text>
+            <Button onPress={() => setOpenTrashCanAlert(false)} title="Schließen" />
           </View>
         </View>
       </Modal>
@@ -126,6 +132,6 @@ const styles = StyleSheet.create({
   leftAction: { width: 120, justifyContent: 'center', alignItems: 'center' },
   actionText: { color: '#30A46C', fontSize: 18, fontWeight: '700' },
   deleteText: { color: '#E5484D' },
-  overlay: {flex: 1, backgroundColor: "rgba(0,0,0,0.3)"},
-  modalContainer: {backgroundColor: "#ffffff0d", height: "50%"}
+  overlay: { flex: 1, justifyContent: 'flex-end' },
+  modalContainer: { backgroundColor: '#1A1B1F', height: '50%', padding: 16, borderTopLeftRadius: 16, borderTopRightRadius: 16 }
 });
