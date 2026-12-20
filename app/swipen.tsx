@@ -107,14 +107,11 @@ export default function SwipenScreen() {
       <Text style={{color: "white"}}>{trashCan}</Text>
 
       <Modal visible={openTrashCanAlert} transparent> 
-        {trashCan.forEach(() => {
-          <Image
-            source={{ uri: imageUri }}
-            style={styles.image}
-            resizeMode="contain"
-            onError={(e) => console.warn('[Swipen] Bild konnte nicht geladen werden:', imageUri, e.nativeEvent.error)}
-          />
-        })}
+        <View style={styles.overlay}>
+          <View style={styles.modalContainer}>
+
+          </View>
+        </View>
       </Modal>
     </SafeAreaView>
   );
@@ -129,4 +126,5 @@ const styles = StyleSheet.create({
   leftAction: { width: 120, justifyContent: 'center', alignItems: 'center' },
   actionText: { color: '#30A46C', fontSize: 18, fontWeight: '700' },
   deleteText: { color: '#E5484D' },
+  overlay: {}
 });
