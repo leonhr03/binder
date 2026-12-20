@@ -5,7 +5,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
 import Swipeable, { SwipeDirection } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import ArrowBack from "../assets/icons/ArrowBack.tsx"
-import { router } from 'expo-router';
 
 export default function SwipenScreen() {
   const { type } = useLocalSearchParams<{ type?: 'photo' | 'video' }>();
