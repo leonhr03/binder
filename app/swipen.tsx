@@ -85,9 +85,9 @@ export default function SwipenScreen() {
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
 
-      <View>
+      <View style={styles.header}>
         <TouchableOpacity>
-
+          <ArrowBack/>
         </TouchableOpacity>
         <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
       
@@ -178,7 +178,7 @@ function TrashThumbnail({ asset }: { asset: MediaAsset }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0D0E11' },
-  header: {flexDirection: "row", justifyContent: "between"},
+  header: {flexDirection: "row", justifyContent: "between", alignItems: "center", gap: 10},
   text: { color: '#fff', fontSize: 24 },
   subtext: { color: '#9BA1A6', fontSize: 14 },
   image: { flex: 1, width: '100%', borderRadius: 16 },

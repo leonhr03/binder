@@ -7,7 +7,7 @@ type Props = {
 };
 
 // Pfeil zurück ohne Strich (Chevron links)
-export default function ArrowBack({ size = 24, color = "#000", strokeWidth = 2 }: Props) {
+export default function ArrowBack({ size = 24, color = "#fff", strokeWidth = 2 }: Props) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
