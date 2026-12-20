@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, Image, View, Modal, Button } from 'react-native';
+import { StyleSheet, Text, Image, View, Modal, Button, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
@@ -12,7 +12,7 @@ export default function SwipenScreen() {
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [trashCan, setTrashCan] = useState<number[]>([])
   const [openTrashCanAlert, setOpenTrashCanAlert] = useState(false)
-  const [trashCanAssets, setTrashCanAssets] = useState([])
+  const [trashCanAssets, setTrashCanAssets] = useState<MediaAsset[]>([])
 
   const current = assets[index];
 
@@ -53,10 +53,10 @@ export default function SwipenScreen() {
   }, [current]);
 
   const loadTrashCan = () => {
-    const trashCanArray = []
+    const trashCanArray: MediaAsset[] = []
 
     trashCan.forEach((i) => {
-      trashCanArray.push(assets[i])
+      if (assets[i]) trashCanArray.push(assets[i])
     })
 
     setTrashCanAssets(trashCanArray)
@@ -110,24 +110,66 @@ export default function SwipenScreen() {
         </Swipeable>
       )}
 
-      <Button onPress={() => setOpenTrashCanAlert(true)} title="Papierkorb" />
+      <Button
+        onPress={() => {
+          loadTrashCan();
+          setOpenTrashCanAlert(true);
+        }}
+        title={`Papierkorb (${trashCan.length})`}
+      />
 
       <Text style={{color: "white"}}>{trashCan}</Text>
 
-      <Modal
-        visible={openTrashCanAlert}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setOpenTrashCanAlert(false)}
-      >
+      <Modal visible={openTrashCanAlert} transparent animationType="slide" onRequestClose={() => setOpenTrashCanAlert(false)}>
         <View style={styles.overlay}>
           <View style={styles.modalContainer}>
-            <Text style={{ color: 'white' }}>Hello</Text>
+            <Text style={styles.modalTitle}>Papierkorb</Text>
+            <Text style={styles.subtext}>
+              {trashCanAssets.length === 0
+                ? 'Noch nichts zum Löschen markiert.'
+                : `${trashCanAssets.length} ${trashCanAssets.length === 1 ? 'Element' : 'Elemente'} markiert`}
+            </Text>
+
+            <FlatList
+              data={trashCanAssets}
+              keyExtractor={(item) => item.id}
+              numColumns={3}
+              style={styles.grid}
+              columnWrapperStyle={styles.gridRow}
+              contentContainerStyle={styles.gridContent}
+              renderItem={({ item }) => <TrashThumbnail asset={item} />}
+            />
+
             <Button onPress={() => setOpenTrashCanAlert(false)} title="Schließen" />
           </View>
         </View>
       </Modal>
     </SafeAreaView>
+  );
+}
+
+function TrashThumbnail({ asset }: { asset: MediaAsset }) {
+  const [uri, setUri] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    getDisplayUri(asset).then((u) => {
+      if (!cancelled) setUri(u);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [asset]);
+
+  return (
+    <View style={styles.thumb}>
+      {uri && <Image source={{ uri }} style={styles.thumbImage} resizeMode="cover" />}
+      {asset.mediaType === 'video' && (
+        <View style={styles.videoBadge}>
+          <Text style={styles.videoBadgeText}>▶</Text>
+        </View>
+      )}
+    </View>
   );
 }
 
@@ -141,5 +183,13 @@ const styles = StyleSheet.create({
   actionText: { color: '#30A46C', fontSize: 18, fontWeight: '700' },
   deleteText: { color: '#E5484D' },
   overlay: { flex: 1, justifyContent: 'flex-end' },
-  modalContainer: { backgroundColor: '#1A1B1F', height: '50%', padding: 16, borderTopLeftRadius: 16, borderTopRightRadius: 16 }
+  modalContainer: { backgroundColor: '#1A1B1F', height: '50%', padding: 16, gap: 8, borderTopLeftRadius: 16, borderTopRightRadius: 16 },
+  modalTitle: { color: '#fff', fontSize: 20, fontWeight: '700' },
+  grid: { flex: 1 },
+  gridContent: { gap: 6, paddingVertical: 4 },
+  gridRow: { gap: 6 },
+  thumb: { width: '32%', aspectRatio: 1, borderRadius: 8, overflow: 'hidden', backgroundColor: '#2A2B30' },
+  thumbImage: { width: '100%', height: '100%' },
+  videoBadge: { position: 'absolute', right: 4, bottom: 4, backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 10, paddingHorizontal: 6, paddingVertical: 2 },
+  videoBadgeText: { color: '#fff', fontSize: 10 },
 });
