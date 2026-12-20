@@ -55,7 +55,7 @@ export default function SwipenScreen() {
     const trashCan = []
 
     trashCan.forEach((i) => {
-      trashCan.append(assets[i])
+      trashCan.push(assets[i])
     })
   }
 
