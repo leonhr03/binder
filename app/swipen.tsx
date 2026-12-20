@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, Image, View, Modal, Button, FlatList } from 'react-native';
+import { StyleSheet, Text, Image, View, Modal, Button, FlatList, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
 import Swipeable, { SwipeDirection } from 'react-native-gesture-handler/ReanimatedSwipeable';
+import ArrowBack from "../assets/icons/ArrowBack.tsx"
 
 export default function SwipenScreen() {
   const { type } = useLocalSearchParams<{ type?: 'photo' | 'video' }>();
@@ -83,7 +84,14 @@ export default function SwipenScreen() {
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#0D0E11', padding: 16, gap: 10 }}>
-      <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
+
+      <View>
+        <TouchableOpacity>
+
+        </TouchableOpacity>
+        <Text style={styles.text}>{type === 'video' ? 'Videos' : type === 'photo' ? 'Bilder' : 'Swipen'}</Text>
+      
+      </View>
 
       {current && imageUri && (
         <Swipeable
