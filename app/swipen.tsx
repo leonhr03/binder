@@ -52,7 +52,9 @@ export default function SwipenScreen() {
   }, [current]);
 
   const loadTrashCan = () => {
-    const trashCan = assets.filter((a) => )
+    const trashCan = []
+
+    assets.forEach
   }
 
   const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
