@@ -109,7 +109,7 @@ export default function SwipenScreen() {
       <Modal visible={openTrashCanAlert} transparent animationType={"slide"}> 
         <View style={styles.overlay}>
           <View style={styles.modalContainer}>
-
+            <Text>Hello</Text>
           </View>
         </View>
       </Modal>
