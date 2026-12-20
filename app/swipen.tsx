@@ -12,6 +12,7 @@ export default function SwipenScreen() {
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [trashCan, setTrashCan] = useState<number[]>([])
   const [openTrashCanAlert, setOpenTrashCanAlert] = useState(false)
+  const [trashCanAssets, setTrashCanAssets] = useState([])
 
   const current = assets[index];
 
@@ -52,11 +53,13 @@ export default function SwipenScreen() {
   }, [current]);
 
   const loadTrashCan = () => {
-    const trashCan = []
+    const trashCanArray = []
 
     trashCan.forEach((i) => {
-      trashCan.push(assets[i])
+      trashCanArray.push(assets[i])
     })
+
+    setTrashCanAssets(trashCanArray)
   }
 
   const handleSwipeOpen = (direction: SwipeDirection.LEFT | SwipeDirection.RIGHT) => {
