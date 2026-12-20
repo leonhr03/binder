@@ -126,5 +126,6 @@ const styles = StyleSheet.create({
   leftAction: { width: 120, justifyContent: 'center', alignItems: 'center' },
   actionText: { color: '#30A46C', fontSize: 18, fontWeight: '700' },
   deleteText: { color: '#E5484D' },
-  overlay: {}
+  overlay: {flex: 1, backgroundColor: "rgba(0,0,0,0.3)"},
+  modalContainer: {backgroundColor: "#ffffff0d", height: "50%"}
 });

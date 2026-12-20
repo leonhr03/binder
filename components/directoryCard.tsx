@@ -29,7 +29,7 @@ export default function DirectoryCard({ short, title, volume, color = "#4F7DF3",
 }
 
 const styles = StyleSheet.create({
-  card: {flexDirection: "row", alignItems: "center", padding: 16, gap: 12, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)' },
+  card: {flexDirection: "row", alignItems: "center", padding: 16, gap: 12, borderRadius: 16, backgroundColor: '#ffffff0d' },
   half: {width: "48%"},
   full: {width: "100%"},
   shortBox: {width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center"},
