@@ -19,7 +19,8 @@
           "savePhotosPermission": "Ausmisten möchte Dateien speichern."
         }
       ],
-      "expo-router"
+      "expo-router",
+      "expo-video"
     ],
     "android": {
       "package": "com.leonhr03.binder",

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, Image, View, Modal, Button, FlatList, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, Image, View, Modal, Button, FlatList, TouchableOpacity, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { getDisplayUri, loadMediaPage, requestMediaPermission, type MediaAsset } from '../helpers/mediaLibrary';
 import Swipeable, { SwipeDirection } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import ArrowBack from "../assets/icons/ArrowBack.tsx"
+import { useVideoPlayer, VideoView } from 'expo-video';
 
 export default function SwipenScreen() {
   const { type } = useLocalSearchParams<{ type?: 'photo' | 'video' }>();
@@ -14,6 +15,7 @@ export default function SwipenScreen() {
   const [trashCan, setTrashCan] = useState<number[]>([])
   const [openTrashCanAlert, setOpenTrashCanAlert] = useState(false)
   const [trashCanAssets, setTrashCanAssets] = useState<MediaAsset[]>([])
+  const [imageArea, setImageArea] = useState<{ width: number; height: number } | null>(null)
 
   const current = assets[index];
 
@@ -108,12 +110,24 @@ export default function SwipenScreen() {
           containerStyle={styles.swipeable}
           childrenContainerStyle={styles.swipeable}
         >
-          <Image
-            source={{ uri: imageUri }}
-            style={styles.image}
-            resizeMode="contain"
-            onError={(e) => console.warn('[Swipen] Bild konnte nicht geladen werden:', imageUri, e.nativeEvent.error)}
-          />
+          <View
+            style={styles.imageWrapper}
+            onLayout={(e) => {
+              const { width, height } = e.nativeEvent.layout;
+              setImageArea({ width, height });
+            }}
+          >
+            {imageArea && (current.mediaType === 'video' ? (
+              <SwipeVideo uri={imageUri} style={[styles.image, fitImage(current, imageArea)]} />
+            ) : (
+              <Image
+                source={{ uri: imageUri }}
+                style={[styles.image, fitImage(current, imageArea)]}
+                resizeMode="contain"
+                onError={(e) => console.warn('[Swipen] Bild konnte nicht geladen werden:', imageUri, e.nativeEvent.error)}
+              />
+            ))}
+          </View>
         </Swipeable>
       )}
 
@@ -155,6 +169,33 @@ export default function SwipenScreen() {
   );
 }
 
+/**
+ * Berechnet die Größe, mit der das Bild komplett in den verfügbaren Bereich passt
+ * (wie resizeMode="contain"), damit die View genau so groß ist wie das sichtbare Bild
+ * und borderRadius an den Bildecken greift.
+ */
+function fitImage(asset: MediaAsset, area: { width: number; height: number }) {
+  if (!asset.width || !asset.height) return { width: area.width, height: area.height };
+  const scale = Math.min(area.width / asset.width, area.height / asset.height);
+  return { width: asset.width * scale, height: asset.height * scale };
+}
+
+function SwipeVideo({ uri, style }: { uri: string; style: StyleProp<ViewStyle> }) {
+  const player = useVideoPlayer(uri, (p) => {
+    p.loop = true;
+    p.play();
+  });
+
+  return (
+    <VideoView
+      player={player}
+      style={[style, { overflow: 'hidden' }]}
+      contentFit="contain"
+      nativeControls
+    />
+  );
+}
+
 function TrashThumbnail({ asset }: { asset: MediaAsset }) {
   const [uri, setUri] = useState<string | null>(null);
 
@@ -186,7 +227,8 @@ const styles = StyleSheet.create({
   backButton: { position: "absolute", left: 0 },
   text: { color: '#fff', fontSize: 24, textAlign: "center" },
   subtext: { color: '#9BA1A6', fontSize: 14 },
-  image: { flex: 1, width: '100%', borderRadius: 16 },
+  imageWrapper: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  image: { borderRadius: 16 },
   swipeable: { flex: 1 },
   leftAction: { width: 120, justifyContent: 'center', alignItems: 'center' },
   actionText: { color: '#30A46C', fontSize: 18, fontWeight: '700' },
