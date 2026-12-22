@@ -1,40 +1,40 @@
-import {StyleSheet, View, Text, Pressable} from "react-native"
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Icon, { type IconName } from './icon';
+import { colors, radius } from '../helpers/theme';
 
 type Props = {
-  short: string,
-  title: string,
-  volume: string,
-  color?: string,
-  width?: "full" | "half",
-  onPress?: () => void
+  icon: IconName;
+  title: string;
+  subtitle: string;
+  color: string;
+  onPress: () => void;
 };
 
-export default function DirectoryCard({ short, title, volume, color = "#4F7DF3", width = "half", onPress }: Props) {
+export default function DirectoryCard({ icon, title, subtitle, color, onPress }: Props) {
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={onPress}
-      disabled={!onPress}
-      style={({ pressed }) => [styles.card, width === "full" ? styles.full : styles.half, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <View style={[styles.shortBox, { backgroundColor: color }]}>
-        <Text style={styles.shortText}>{short.slice(0, 3)}</Text>
+      <View style={[styles.iconBox, { backgroundColor: `${color}26` }]}>
+        <Icon name={icon} size={22} color={color} />
       </View>
-
-      <View style={{ flexDirection: "column", flexShrink: 1 }}>
-        <Text style={styles.heading} numberOfLines={1}>{title}</Text>
-        <Text style={styles.volumeText}>{volume}GB</Text>
+      <View>
+        <Text style={styles.title} numberOfLines={1}>{title}</Text>
+        <Text style={styles.subtitle} numberOfLines={1}>{subtitle}</Text>
       </View>
     </Pressable>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
-  card: {flexDirection: "row", alignItems: "center", padding: 16, gap: 12, borderRadius: 16, backgroundColor: '#ffffff0d' },
-  half: {width: "48%"},
-  full: {width: "100%"},
-  shortBox: {width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center"},
-  shortText: {color: '#fff', fontSize: 13, fontWeight: '700', textTransform: "uppercase"},
-  heading: {color: '#fff', fontSize: 16, fontWeight: '600'},
-  volumeText: {color: '#fff', fontSize: 10},
-  pressed: {opacity: 0.6},
-})
+  card: {
+    width: '48.5%', padding: 16, gap: 14, borderRadius: radius.medium,
+    backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
+  },
+  iconBox: { width: 44, height: 44, borderRadius: radius.small, alignItems: 'center', justifyContent: 'center' },
+  title: { color: colors.text, fontSize: 16, fontWeight: '600' },
+  subtitle: { color: colors.textMuted, fontSize: 13, marginTop: 2 },
+  pressed: { opacity: 0.6, transform: [{ scale: 0.98 }] },
+});

@@ -1,4 +1,6 @@
+import { Platform } from 'react-native';
 import * as MediaLibrary from 'expo-media-library/legacy';
+import type { MediaCategory } from './categories';
 
 export type MediaAsset = MediaLibrary.Asset;
 
@@ -6,9 +8,10 @@ export type MediaPage = {
   assets: MediaAsset[];
   endCursor: string;
   hasNextPage: boolean;
+  totalCount: number;
 };
 
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 100;
 
 export type MediaPermission = {
   granted: boolean;
@@ -37,23 +40,27 @@ export async function requestMediaPermission(): Promise<MediaPermission> {
  * Lädt eine Seite Fotos/Videos (neueste zuerst).
  * Für die nächste Seite den `endCursor` der vorherigen Seite als `after` übergeben.
  */
-export async function loadMediaPage(
-  after?: string,
-  pageSize: number = PAGE_SIZE,
-  mediaType: MediaLibrary.MediaTypeValue[] = [MediaLibrary.MediaType.photo, MediaLibrary.MediaType.video],
-): Promise<MediaPage> {
-  const page = await MediaLibrary.getAssetsAsync({
-    mediaType,
+export async function loadMediaPage(category: MediaCategory, after?: string): Promise<MediaPage> {
+  const options: MediaLibrary.AssetsOptions = {
+    mediaType: category.mediaType,
     sortBy: [MediaLibrary.SortBy.creationTime],
-    first: pageSize,
+    first: PAGE_SIZE,
     after,
-  });
-
-  return {
-    assets: page.assets,
-    endCursor: page.endCursor,
-    hasNextPage: page.hasNextPage,
   };
+
+  if (category.screenshotsOnly) {
+    if (Platform.OS === 'ios') {
+      options.mediaSubtypes = ['screenshot'];
+    } else {
+      // Android kennt keinen Screenshot-Typ, dort liegen sie in einem eigenen Album
+      const album = await MediaLibrary.getAlbumAsync('Screenshots');
+      if (!album) return { assets: [], endCursor: '', hasNextPage: false, totalCount: 0 };
+      options.album = album;
+    }
+  }
+
+  const { assets, endCursor, hasNextPage, totalCount } = await MediaLibrary.getAssetsAsync(options);
+  return { assets, endCursor, hasNextPage, totalCount };
 }
 
 /** Löscht alle markierten Assets auf einmal. Gibt true zurück, wenn erfolgreich. */
